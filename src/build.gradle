@@ -32,9 +32,11 @@ distTar {
     archiveFileName = "phone-bill.tar.gz"
     archiveExtension = 'tar.gz'
     compression = Compression.GZIP
+    useFileSystemPermissions()
 }
 distZip {
     archiveFileName = "phone-bill.zip"
+    useFileSystemPermissions()
 }
 jar {
     archiveFileName = "phone-bill.jar"
