@@ -6,8 +6,8 @@ plugins {
     id "com.github.hierynomus.license" version "0.16.1"
 }
 
-group "com.tsurugidb.benchmark.phonebill"
-version "1.18.0-SNAPSHOT"
+group = "com.tsurugidb.benchmark.phonebill"
+version = "1.18.0-SNAPSHOT"
 
 if (hasProperty('mavenLocal')) {
     repositories {
@@ -16,7 +16,7 @@ if (hasProperty('mavenLocal')) {
 } else {
     repositories {
         maven {
-            url 'https://central.sonatype.com/repository/maven-snapshots/'
+            url = 'https://central.sonatype.com/repository/maven-snapshots/'
             content {
                 includeGroupByRegex 'com\\.tsurugidb.*'
             }
@@ -62,9 +62,9 @@ test {
         }
     }
     testLogging {
-        showStandardStreams true
+        showStandardStreams = true
         events 'started', 'skipped', 'passed', 'failed'
-        exceptionFormat 'full'
+        exceptionFormat = 'full'
     }
     if (project.hasProperty("phone-bill.url")) {
         systemProperty "phone-bill.url", project.getProperty("phone-bill.url")
@@ -173,7 +173,7 @@ task showIceaxeManifest {
 }
 
 license {
-    header rootProject.file("source-header.txt")
+    header = rootProject.file("source-header.txt")
     mapping {
         java = 'SLASHSTAR_STYLE'
         sh = 'SCRIPT_STYLE'
