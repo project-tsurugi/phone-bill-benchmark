@@ -1,12 +1,12 @@
 plugins {
     id 'java-library'
     id 'application'
-    id 'com.github.spotbugs' version '5.2.5'
+    id 'com.github.spotbugs' version '6.5.15'
     id "com.github.hierynomus.license" version "0.16.1"
 }
 
-group "com.tsurugidb.benchmark.phonebill"
-version "1.18.0-SNAPSHOT"
+group = "com.tsurugidb.benchmark.phonebill"
+version = "1.18.0-SNAPSHOT"
 
 if (hasProperty('mavenLocal')) {
     repositories {
@@ -15,7 +15,7 @@ if (hasProperty('mavenLocal')) {
 } else {
     repositories {
         maven {
-            url 'https://central.sonatype.com/repository/maven-snapshots/'
+            url = 'https://central.sonatype.com/repository/maven-snapshots/'
             content {
                 includeGroupByRegex 'com\\.tsurugidb.*'
             }
@@ -31,9 +31,11 @@ distTar {
     archiveFileName = "phone-bill.tar.gz"
     archiveExtension = 'tar.gz'
     compression = Compression.GZIP
+    useFileSystemPermissions()
 }
 distZip {
     archiveFileName = "phone-bill.zip"
+    useFileSystemPermissions()
 }
 jar {
     archiveFileName = "phone-bill.jar"
@@ -45,7 +47,7 @@ configurations.all {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(11)
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 
@@ -59,9 +61,9 @@ test {
         }
     }
     testLogging {
-        showStandardStreams true
+        showStandardStreams = true
         events 'started', 'skipped', 'passed', 'failed'
-        exceptionFormat 'full'
+        exceptionFormat = 'full'
     }
     if (project.hasProperty("phone-bill.url")) {
         systemProperty "phone-bill.url", project.getProperty("phone-bill.url")
@@ -80,19 +82,19 @@ dependencies {
   implementation 'com.tsurugidb.iceaxe:iceaxe-core:1.18.0-SNAPSHOT'
 
   // https://mvnrepository.com/artifact/org.postgresql/postgresql
-  implementation group: 'org.postgresql', name: 'postgresql', version: '42.2.16'
+  implementation 'org.postgresql:postgresql:42.2.16'
   // https://mvnrepository.com/artifact/com.oracle.ojdbc/ojdbc8
-  runtimeOnly group: 'com.oracle.database.jdbc', name: 'ojdbc8', version: '21.1.0.0'
+  runtimeOnly 'com.oracle.database.jdbc:ojdbc8:21.1.0.0'
   // https://mvnrepository.com/artifact/com.oracle.ojdbc/orai18n
-  runtimeOnly group: 'com.oracle.database.nls', name: 'orai18n', version: '21.1.0.0'
-  implementation group: 'com.oracle.database.jdbc', name: 'ucp', version: '21.1.0.0'
+  runtimeOnly 'com.oracle.database.nls:orai18n:21.1.0.0'
+  implementation 'com.oracle.database.jdbc:ucp:21.1.0.0'
   testImplementation platform('org.junit:junit-bom:5.10.1')
   testImplementation 'org.junit.jupiter:junit-jupiter'
   testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
   implementation "commons-cli:commons-cli:1.4"
   implementation "ch.qos.logback:logback-classic:1.2.3"
   implementation "org.apache.commons:commons-math3:3.6.1"
-  implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.0'
+  implementation 'org.apache.commons:commons-lang3:3.0'
   compileOnly"com.github.spotbugs:spotbugs-annotations:4.2.3"
   testCompileOnly"com.github.spotbugs:spotbugs-annotations:4.2.3"
 }
@@ -109,6 +111,7 @@ application {
 }
 
 tasks.withType(JavaCompile) { task ->
+    task.options.release = 11
     task.options.encoding = 'UTF-8'
 }
 
@@ -129,28 +132,32 @@ spotbugsMain {
 
 spotbugsTest.enabled = false
 
+spotbugs {
+    toolVersion = '4.8.2'
+}
+
 task showTsubakuroManifest {
+    def tsubakuroJar = configurations["compileClasspath"].filter {
+        it.name.startsWith("tsubakuro-session")
+    }
+    def version = resources.text.fromArchiveEntry(tsubakuroJar, "META-INF/MANIFEST.MF")
     doLast {
-        def tsubakuroJar = configurations["compileClasspath"].filter {
-            it.name.startsWith("tsubakuro-session")
-        }
-        def version = resources.text.fromArchiveEntry(tsubakuroJar, "META-INF/MANIFEST.MF")
         print(version.asString())
     }
 }
 
 task showIceaxeManifest {
+    def iceaxeJar = configurations["compileClasspath"].filter {
+        it.name.startsWith("iceaxe-core")
+    }
+    def version = resources.text.fromArchiveEntry(iceaxeJar, "META-INF/MANIFEST.MF")
     doLast {
-        def iceaxeJar = configurations["compileClasspath"].filter {
-            it.name.startsWith("iceaxe-core")
-        }
-        def version = resources.text.fromArchiveEntry(iceaxeJar, "META-INF/MANIFEST.MF")
         print(version.asString())
     }
 }
 
 license {
-    header rootProject.file("source-header.txt")
+    header = rootProject.file("source-header.txt")
     mapping {
         java = 'SLASHSTAR_STYLE'
         sh = 'SCRIPT_STYLE'
