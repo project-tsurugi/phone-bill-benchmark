@@ -1,7 +1,6 @@
 plugins {
     id 'java-library'
     id 'application'
-    id 'com.diffplug.eclipse.apt' version '3.44.0'
     id 'com.github.spotbugs' version '6.5.15'
     id "com.github.hierynomus.license" version "0.16.1"
 }
@@ -135,21 +134,6 @@ spotbugsTest.enabled = false
 
 spotbugs {
     toolVersion = '4.8.2'
-}
-
-eclipse {
-    classpath {
-        file {
-            whenMerged { classpath ->
-                classpath.entries.removeAll { it.path == '.apt_generated' }
-            }
-            withXml { provider ->
-                def node = provider.asNode()
-                // specify output path for .apt_generated
-                node.appendNode( 'classpathentry', [ kind: 'src', output: 'bin/main', path: '.apt_generated'])
-            }
-        }
-    }
 }
 
 task showTsubakuroManifest {
