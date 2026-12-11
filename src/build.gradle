@@ -132,10 +132,6 @@ spotbugsMain {
 
 spotbugsTest.enabled = false
 
-spotbugs {
-    toolVersion = '4.8.2'
-}
-
 task showTsubakuroManifest {
     def tsubakuroJar = configurations["compileClasspath"].filter {
         it.name.startsWith("tsubakuro-session")
